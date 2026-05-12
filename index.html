@@ -1,0 +1,95 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Access Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scene 1: The Prank -->
+    <div id="scene1" class="scene active">
+        <div class="verification-box">
+            <h1 class="glitch-text">Birthday Access Verification Required</h1>
+            <p class="sub-text">Please confirm your identity to continue.</p>
+            <p class="humor-text">Unauthorized users may accidentally receive affection.</p>
+            
+            <div class="question-box">
+                <p class="main-question">Are you really Amina?</p>
+                <div class="button-group">
+                    <button id="btnYes" class="verify-btn">Yes, obviously</button>
+                    <button id="btnNo" class="verify-btn secondary">No, but I'm curious</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup for "No" button -->
+    <div id="popup" class="popup hidden">
+        <div class="popup-content">
+            <p>Nice try. You're still getting celebrated today.</p>
+            <button id="popupClose" class="verify-btn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Scene 2: Black Transition + Heart Fall -->
+    <div id="scene2" class="scene">
+        <div class="black-screen"></div>
+        <div id="fallingHeart" class="falling-heart">♥</div>
+        <canvas id="particleCanvas"></canvas>
+        <div id="treeContainer" class="tree-container"></div>
+    </div>
+
+    <!-- Scene 3: Name Reveal -->
+    <div id="scene3" class="scene">
+        <div class="name-reveal-container">
+            <div id="nameAmina" class="name-text"></div>
+            <div class="sparkles-around"></div>
+        </div>
+    </div>
+
+    <!-- Scene 4: Birthday Greeting -->
+    <div id="scene4" class="scene">
+        <div class="birthday-bg"></div>
+        <div class="birthday-content">
+            <h1 class="birthday-title">Happy Birthday, Amina 🎉</h1>
+            <div id="typewriter" class="typewriter">
+                <span id="typeText"></span>
+                <span class="cursor">_</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 5: Interactive Choices -->
+    <div id="scene5" class="scene">
+        <div class="choices-bg"></div>
+        <div class="choices-content">
+            <h2 class="choices-title">What would you like to do?</h2>
+            <div class="choices-grid">
+                <button class="choice-btn" data-choice="note">Open your birthday note</button>
+                <button class="choice-btn" data-choice="gift">Claim your invisible gift</button>
+                <button class="choice-btn danger" data-choice="dont">Definitely don't click this</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Choice Popups -->
+    <div id="choicePopup" class="popup hidden">
+        <div class="popup-content choice-popup-content">
+            <p id="choicePopupText"></p>
+            <button id="choicePopupClose" class="verify-btn">Continue to the heart</button>
+        </div>
+    </div>
+
+    <!-- Scene 6: Final Message -->
+    <div id="scene6" class="scene">
+        <div class="final-bg"></div>
+        <div class="final-content">
+            <div id="finalText" class="final-text"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

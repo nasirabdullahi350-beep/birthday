@@ -1,0 +1,509 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a;
+    color: #ffffff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+.scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.scene.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Scene 1: Verification */
+.verification-box {
+    text-align: center;
+    max-width: 600px;
+    padding: 40px;
+    animation: fadeInUp 1s ease;
+}
+
+.glitch-text {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    animation: glitch 3s infinite;
+    text-transform: uppercase;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); opacity: 1; }
+    92% { transform: translate(-2px, 1px); opacity: 0.8; }
+    94% { transform: translate(2px, -1px); opacity: 0.9; }
+    96% { transform: translate(-1px, 2px); opacity: 0.8; }
+}
+
+.sub-text {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+.humor-text {
+    font-size: 0.9rem;
+    color: #ff6b8a;
+    font-style: italic;
+    margin-bottom: 50px;
+    opacity: 0.8;
+}
+
+.question-box {
+    margin-top: 40px;
+}
+
+.main-question {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.verify-btn {
+    padding: 15px 40px;
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.verify-btn:hover {
+    background: #fff;
+    color: #0a0a0a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+}
+
+.verify-btn.secondary {
+    border-color: #666;
+    color: #999;
+}
+
+.verify-btn.secondary:hover {
+    background: #666;
+    color: #fff;
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.popup.hidden {
+    display: none;
+}
+
+.popup:not(.hidden) {
+    opacity: 1;
+}
+
+.popup-content {
+    background: #111;
+    border: 1px solid #333;
+    padding: 50px;
+    text-align: center;
+    max-width: 400px;
+    animation: popIn 0.5s ease;
+}
+
+.popup-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Scene 2: Black Screen & Heart */
+#scene2 {
+    background: #000;
+}
+
+.black-screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    color: #ff6b8a;
+    text-shadow: 0 0 40px #ff6b8a, 0 0 80px #ff1744;
+    opacity: 0;
+    z-index: 10;
+}
+
+.falling-heart.animate {
+    animation: heartFall 4s ease-in forwards;
+}
+
+@keyframes heartFall {
+    0% { top: -100px; opacity: 0; transform: translateX(-50%) scale(0.5); }
+    20% { opacity: 1; transform: translateX(-50%) scale(1); }
+    80% { top: 70%; opacity: 1; transform: translateX(-50%) scale(1); }
+    100% { top: 75%; opacity: 0; transform: translateX(-50%) scale(0); }
+}
+
+#particleCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+/* Heart Tree */
+.tree-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    opacity: 0;
+    transition: opacity 2s ease 1s;
+}
+
+.tree-container.show {
+    opacity: 1;
+}
+
+.heart-tree {
+    position: relative;
+    width: 400px;
+    height: 500px;
+}
+
+.tree-branch {
+    position: absolute;
+    background: linear-gradient(to top, #4a2c4a, #ff6b8a);
+    border-radius: 50px;
+    transform-origin: bottom center;
+}
+
+.tree-leaf-heart {
+    position: absolute;
+    font-size: 12px;
+    color: #ff6b8a;
+    text-shadow: 0 0 10px #ff6b8a;
+    animation: leafSway 3s ease-in-out infinite;
+}
+
+@keyframes leafSway {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(2px, -3px) rotate(5deg); }
+    75% { transform: translate(-2px, -2px) rotate(-5deg); }
+}
+
+/* Scene 3: Name Reveal */
+#scene3 {
+    background: #000;
+}
+
+.name-reveal-container {
+    position: relative;
+    text-align: center;
+}
+
+.name-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 8rem;
+    color: #fff;
+    text-shadow: 0 0 40px #ff6b8a, 0 0 80px #ff1744, 0 0 120px rgba(255,107,138,0.3);
+    letter-spacing: 10px;
+    opacity: 0;
+}
+
+.name-text.letter {
+    display: inline-block;
+    opacity: 0;
+    animation: letterAppear 0.8s ease forwards;
+}
+
+@keyframes letterAppear {
+    0% { opacity: 0; transform: translateY(30px) scale(0.5); filter: blur(10px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.sparkles-around {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 300px;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff6b8a, 0 0 20px #ff1744;
+    animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+/* Scene 4: Birthday Greeting */
+#scene4 {
+    background: #000;
+}
+
+.birthday-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('amina-photo.jpg') center/cover no-repeat;
+    opacity: 0.3;
+    filter: blur(2px);
+    animation: bgZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.birthday-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px;
+}
+
+.birthday-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    margin-bottom: 40px;
+    text-shadow: 0 0 30px rgba(255,255,255,0.5);
+    animation: fadeInUp 1.5s ease;
+}
+
+.typewriter {
+    font-size: 1.3rem;
+    max-width: 600px;
+    line-height: 2;
+    min-height: 200px;
+    font-weight: 300;
+}
+
+.cursor {
+    animation: blink 1s step-end infinite;
+    color: #ff6b8a;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Floating hearts background */
+.floating-hearts-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-heart-bg {
+    position: absolute;
+    font-size: 20px;
+    color: rgba(255,107,138,0.3);
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+}
+
+/* Scene 5: Choices */
+#scene5 {
+    background: #000;
+}
+
+.choices-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('amina-photo.jpg') center/cover no-repeat;
+    opacity: 0.2;
+    filter: blur(3px);
+}
+
+.choices-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.choices-title {
+    font-size: 2rem;
+    margin-bottom: 50px;
+    font-weight: 300;
+    animation: fadeInUp 1s ease;
+}
+
+.choices-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.choice-btn {
+    padding: 20px 50px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: 'Inter', sans-serif;
+    min-width: 300px;
+}
+
+.choice-btn:hover {
+    background: rgba(255,107,138,0.2);
+    border-color: #ff6b8a;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255,107,138,0.2);
+}
+
+.choice-btn.danger {
+    border-color: rgba(255,100,100,0.3);
+    color: #ff9999;
+}
+
+.choice-btn.danger:hover {
+    background: rgba(255,100,100,0.2);
+    border-color: #ff6464;
+}
+
+.choice-popup-content p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #ffdddd;
+}
+
+/* Scene 6: Final Message */
+#scene6 {
+    background: #000;
+}
+
+.final-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('amina-photo.jpg') center/cover no-repeat;
+    opacity: 0.4;
+    animation: finalZoom 30s ease-in-out infinite alternate;
+}
+
+@keyframes finalZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+.final-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 40px;
+    max-width: 700px;
+}
+
+.final-text {
+    font-size: 1.4rem;
+    line-height: 2.2;
+    font-weight: 300;
+    min-height: 300px;
+}
+
+.final-text .paragraph {
+    opacity: 0;
+    transform: translateY(20px);
+    margin-bottom: 30px;
+    animation: paraFadeIn 1.5s ease forwards;
+}
+
+@keyframes paraFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .glitch-text { font-size: 1.3rem; }
+    .name-text { font-size: 4rem; }
+    .birthday-title { font-size: 2.5rem; }
+    .button-group { flex-direction: column; align-items: center; }
+    .choice-btn { min-width: 250px; }
+}
